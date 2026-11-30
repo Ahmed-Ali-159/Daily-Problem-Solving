@@ -1,0 +1,86 @@
+217. Contain Duplicates
+-----------------------
+
+I solved this with 4 solutions: HashMap(dict), Brute Force (nested loops), Sort the array then find the duplicate, HashSet
+
+Here are the solutions:
+-----------------------
+
+class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        # First Solution: using Hashmap(dict) 
+        # Time O(n), Space O(n)
+        
+        # my_dict = {}
+        # for i in nums:
+        #     if i in my_dict.keys():
+        #         return True
+        #     my_dict[i] = 0
+        # return False
+
+# ------------------------------------------------------------------
+
+        # Second Solutio: Brute Force
+        # Time O(n^2) ---> This solution is not accepted because of the error: Time Limit Exceeded
+        # for i in range(len(nums)):
+        #     for j in range(i+1, len(nums)):
+        #         if nums[i] == nums[j]:
+        #             return True
+        
+        # return False
+
+# ------------------------------------------------------------------
+
+        # Third Solution: Sorting ---> we check every value with the next
+        # Time Complexity ---> O (nlogn)
+        # nums.sort()
+        # for i in range (len(nums) - 1):
+        #     if nums[i] == nums[i+1]:
+        #         return True
+        # return False
+
+        # Let's explain the 3rd solution:
+        # - To sort in Python, we have 2 options: 
+        #                 list.sort() — sorts in place (modifies the original)
+        #                     nums = [3, 1, 4, 1, 5]
+        #                     nums.sort()
+        #                     # nums is now [1, 1, 3, 4, 5]
+        #                 sorted() — returns a new sorted list (original unchanged)
+        #                     nums = [3, 1, 4, 1, 5]
+        #                     result = sorted(nums)
+        #                     # result is [1, 1, 3, 4, 5], nums is still [3, 1, 4, 1, 5
+        # - you can sort by yourself using quick sort or merge sort
+        # - Python uses a special sorting algorithm named: Timsort — a hybrid algorithm invented by Tim Peters specifically for Python in 2002.
+
+# ----------------------------------------------------------------------
+
+        # Fourth Solution: Hashset ---> Hashset is the name in Java but in Python it is called: Set
+        # Time Complexity: O(n), Space Complexity: O(n) because we build a Set
+        
+        # my_sit = {}   ---> I want to make an empty set, but this will give an error
+        #                    If you wanna make an empty set ---> set()
+        my_sit = set()
+        for i in nums:
+            # Check if the element is already in the Set
+            if i in my_sit:
+                return True     # Duplicate Found
+            my_sit.add(i)       # Add the element to the Set
+        
+        return False            # No Duplicate Found
+
+        # Some Notes on Set:
+        # - It's a collection of unique elements backed by a hash table — so membership checks are O(1), just like a dictionary.
+        # Example
+            # my_set = {1, 2, 3}
+            # my_set.add(4)       # {1, 2, 3, 4}
+            # my_set.add(2)       # no duplicate: still {1, 2, 3, 4}
+
+            # 2 in my_set         # True  — O(1) ---> Note that it is O(1)
+            # 5 in my_set         # False — O(1)
+
+            # my_set.remove(3)    # {1, 2, 4}
+        
+        # set vs dict — when to use which:
+            # - Just check if a value exists -------------------------> Set
+            # - Map a value to something else (e.g. value → index) ---> dict
+        
