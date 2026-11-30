@@ -1,0 +1,37 @@
+219. Contains Duplicate II
+--------------------------
+
+- I solved it with two Solution: 
+		- first solution: using HashMap ---> Time Complexity O(n) but Space Complexity O(n)
+		- second solution: using Sliding Window ---> Time Complexity O(n*k) but Space Complexity O(1) 
+
+class Solution:
+    def containsNearbyDuplicate(self, nums: list[int], k: int) -> bool:
+        # First Solution ---> using HashMap
+        # Time Complexity O(n), Space Complexity O(n)
+        my_dict = {}
+        for index, key in enumerate(nums):
+            if key in my_dict.keys():
+                if abs(index - my_dict[key]) <= k:
+                    return True
+            my_dict[key] = index
+        
+        return False
+
+        # Second Solution ---> Brute Force ---> using Sliding Window
+        # Time Complexity O(n*k), Space Complexity O(1) - no extra storage
+        
+        # if len(nums) == 1:
+        #     return False
+        
+        # for i in range(len(nums)):
+        #     # we need to handle the last window --> This is the trickiest part
+        #     if i+k+1 > len(nums):
+        #         end = len(nums)
+        #     else:
+        #         end = i+k+1
+        #     for j in range(i+1, end):
+        #         if nums[i] == nums[j]:
+        #             return True
+        
+        # return False
