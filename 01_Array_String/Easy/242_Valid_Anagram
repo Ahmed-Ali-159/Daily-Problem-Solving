@@ -1,0 +1,133 @@
+242. Valid Anagram
+-------------------
+
+- There are four solutions for this problem:
+	- using HashMap
+	- using HashMap (optimized version)
+	- using Array ---> I didn't have this in my mind but when I get the idea, I was able to implement it
+	- Brute force ---> I couldn't implement it
+
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        # What is Anagram?
+            # Same letters and Same count for every letter but different order
+        
+        # First Solution
+        # Time Complexity O(n+n+n) = O(n), Space Complexity O(n)
+
+        # Here is what I got in my mind:
+            # We loop on 's' and make a HashMap from letters and their counts
+            # then make a for loop on 't' and minus the count
+            # then finally loop on the values of the HashMap ---> they all must be zeroes
+        
+        # Check first before we go into details
+        # if len(s) != len(t):
+        #     return False
+
+        # my_dict = {}
+        # for i in s:
+        #     if i in my_dict.keys():
+        #         my_dict[i] += 1
+        #     else:
+        #         my_dict[i] = 1
+        
+        # for j in t:
+        #     if j not in my_dict.keys():
+        #         return False
+        #     my_dict[j] -= 1
+        
+        # for k in my_dict.keys():
+        #     if my_dict[k] != 0:
+        #         return False
+        
+        # return True
+
+# ----------------------------------------------------------------
+
+        # Second Solution
+        # I think I can optimize my code and change the first two loops into only one loop
+
+        # if len(s) != len(t):
+        #     return False
+
+        # my_dict = {}
+        # for i in range(len(s)):
+        #     if s[i] not in my_dict:
+        #         my_dict[s[i]] = 1
+        #     else:
+        #         my_dict[s[i]] += 1
+            
+        #     if t[i] not in my_dict:
+        #         my_dict[t[i]] = -1
+        #     else:
+        #         my_dict[t[i]] -= 1
+
+        # for k in my_dict.keys():
+        #     if my_dict[k] != 0:
+        #         return False
+        
+        # return True
+
+# -------------------------------------------------------------------------------
+
+        # Third Solution ---> using Array instead of HashMap
+        # Time Complexity O(n), Space Complexity O(1) (since the array size is fixed at 26, it doesn't grow with input)
+        
+        # The problem says that the string contains only lowercase letters ---> they're 26 characters
+        # so we make an array of 26 places where each index represents one letter. Index 0 = 'a', index 1 = 'b', and so on
+        # , and each index will contain the frequency of that character
+        # we will do the same we did in HashMap, s will increase the freq. and t will decrease it
+        # so finally all values must be zeroes
+
+        # if len(s) != len(t):
+        #     return False
+
+        # # my_lst = []   ---------------> I did this but it is not how we initialize an array of zeros
+        # # To make a list of 26 zeros
+        # my_lst = [0] * 26
+
+        # for i in range(len(s)):
+        #     my_lst[ord(s[i]) - ord('a')] += 1
+        #     my_lst[ord(t[i]) - ord('a')] -= 1
+
+        # for k in my_lst:
+        #     if k != 0:
+        #         return False
+        
+        # return True
+
+        # let's understand what is: ord('a') ?!
+
+        # - ord(c) returns the ASCII number of a character. Every character has a fixed number assigned to it.
+        # - For example:
+        #     ord('a') = 97
+        #     ord('b') = 98
+        #     ord('c') = 99
+        #     ...
+        #     ord('z') = 122
+        # - if you do ord(c) - ord('a'), you're subtracting 97 from the ASCII value:
+        #         ord('a') - ord('a') = 0
+        #         ord('b') - ord('a') = 1
+        #         ord('c') - ord('a') = 2
+        #         ord('z') - ord('a') = 25
+        # - So ord(c) - ord('a') maps every lowercase letter to an index from 0 to 25.
+
+# ----------------------------------------------------------------------------------------
+
+        # Fourth Solution ---> Brute Force ---> I couldn't implement this solution
+        # For every character in s, loop on all characters of t ---> if it exists then ok, move on to the next character
+
+        if len(s) != len(t):
+            return False
+    
+        t_list = list(t)
+    
+        for char in s:
+            if char in t_list:
+                t_list.remove(char)
+            else:
+                return False
+    
+        return True
+        
+        # Time Complexity: O(n^2) --> for each of the n characters in s, in and remove on a list are both O(n).
