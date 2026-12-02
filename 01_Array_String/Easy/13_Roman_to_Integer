@@ -1,0 +1,25 @@
+13. Roman to Integer
+---------------------
+
+---> I solved it with 1 solution:
+
+
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        my_dict = {"I":1, "V":5, "X":10, "L":50, "C":100, "D":500, "M":1000}
+        num = 0
+        for i in range(len(s)):
+            if i < (len(s) - 1):
+                # The Normal case that left elements are bigger than right elements
+                if (my_dict[s[i]] >= my_dict[s[i+1]]):   # I needed to handle this s[i+1] in order not get an error out of bound
+                    num += my_dict[s[i]]
+                else:
+                    # Else ---> this is the special case, so we subtract
+                    num -= my_dict[s[i]]
+            
+            # When we reach the last character ---> add it
+            if (i == (len(s) - 1)):
+                num += my_dict[s[i]]
+        
+        return num
+        
