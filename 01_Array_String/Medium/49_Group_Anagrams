@@ -1,0 +1,78 @@
+49. Group Anagrams
+------------------
+
+I tried this problems for the first time but I couldn't solve it, then I got some hints from Claude and finally could solve it
+
+
+
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        # Second Trial
+        # Time Complexity: O(n · k log k) — n words, each sorted in k log k where k is word length
+        # Space Complexity: O(n · k) — storing all words in the dictionary
+        
+        # I will 'SORT' every word and store ---> the sorted word and the original word in Dict
+        # so the key is the sorted word, but the value is a 'LIST' of all words that produced that sorted word
+        # and finally I will make a for loop on dict.values() and make a list of lists
+
+        # Key   → sorted signature (e.g. "aet")
+        # Value → list of all words that produced that signature
+        my_dict = {}
+        for i in strs:   # O(n)
+            # Sort the letters of the word to get its canonical "signature"
+            # Anagrams always produce the same signature
+            # e.g. "eat" → "aet", "tea" → "aet", "ate" → "aet"
+            sorted_str = "".join(sorted(i))        # O(k log k)
+
+            if sorted_str in my_dict.keys():
+                # Signature already seen → add this word to its group
+                my_dict[sorted_str].append(i)
+            else:
+                # New signature → start a new group with this word
+                my_dict[sorted_str] = [i]
+        
+        # Collect all groups (dict values) into a list of lists
+        my_lst = []
+        for i in my_dict.values():
+            my_lst.append(i)
+        
+        return my_lst
+
+        # we can reduce the last 4 lines with this one line ---> return list(my_dict.values())
+
+        # First Trial: I wanted to use my previous function 'isAnagram'
+        # But this solution does not work becaues --> The answer can have more than 2 words in the list, not only 2
+        # def isAnagram(s: str, t: str) -> bool:
+        #     if len(s) != len(t):
+        #         return False
+
+        #     my_dict = {}
+        #     for i in range(len(s)):
+        #         if s[i] not in my_dict:
+        #             my_dict[s[i]] = 1
+        #         else:
+        #             my_dict[s[i]] += 1
+                
+        #         if t[i] not in my_dict:
+        #             my_dict[t[i]] = -1
+        #         else:
+        #             my_dict[t[i]] -= 1
+
+        #     for k in my_dict.keys():
+        #         if my_dict[k] != 0:
+        #             return False
+            
+        #     return True
+
+        # my_lst = []
+        # for i in range(len(strs)-1):
+        #     for j in range(i+1, len(strs)):
+        #         if isAnagram(strs[i], strs[j]):
+        #             my_lst.append([strs[i], strs[j]])
+
+        # return my_lst
+
+        
+
+
+        
