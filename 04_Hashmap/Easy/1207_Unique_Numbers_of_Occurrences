@@ -1,0 +1,48 @@
+1207. Unique Numbers of Occurrences
+-----------------------------------
+
+1) I solved this problem with 2 Solutions
+
+2) Here is the implementation:
+
+
+class Solution:
+    def uniqueOccurrences(self, arr: list[int]) -> bool:
+        # # First Solution
+        # # Time Complexity: O(n+n) = O(n), Space Complexity: O(n)
+        
+        # # I will make a HashMap to store the element and its frequency
+        # my_dict = {}
+        # for i in arr:
+        #     if i in my_dict.keys():
+        #         my_dict[i] += 1
+        #     else:
+        #         my_dict[i] = 1
+        
+        # # Now I want to verify that the values (frequencies) in the HashMap are unique
+        # # So instead of making a nested for loop and check each frequency with all other frequencies
+        # # I will do something else, I will find the length of the list of values and I will turn the list to HashSet and then find the lenght again
+        # # if the two lengths are equal ---> then this means that all values in the list of values are unique
+        # if len(my_dict.values()) == len(set(my_dict.values())):   # Converting a list to set ---> O(n)
+        #     return True
+        # else:
+        #     return False
+        
+        # Second Solution ---> we can sort the list: my_dict.values() and make a for loop on it
+        # after sorting I will check every two consecutive values, if they are equal ---> return False
+        # after iterating on the whole list ---> return True 
+        # Time Complexity: O(n + nlogn + n) = O(nlogn), Space Complexit: O(n)
+
+        my_dict = {}
+        for i in arr:
+            if i in my_dict.keys():
+                my_dict[i] += 1
+            else:
+                my_dict[i] = 1
+        
+        sorted_frequencies = sorted(my_dict.values())  # O (nlogn)
+        for i in range(len(sorted_frequencies)-1):
+            if sorted_frequencies[i] == sorted_frequencies[i+1]:
+                return False
+        
+        return True
