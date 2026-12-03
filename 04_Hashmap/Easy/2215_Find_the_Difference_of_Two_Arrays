@@ -1,0 +1,57 @@
+2215. Find the Difference of Two Arrays
+----------------------------------------
+
+1) I solved this problem with 2 Solutions: The Brute Force Solution & Optimized Solution
+
+2) Here is the implementation
+
+
+class Solution:
+    def findDifference(self, nums1: list[int], nums2: list[int]) -> list[list[int]]:
+        # # First Solution: Brute Force
+        # # Time Complexity:O(n² + m² + n×m) = O((n+m)²),  where n = len(nums1), m = len(nums2)
+        # # in case: n = m ---> then time complexity: O(n^2) 
+
+        # lst_1 = []
+        # lst_2 = []
+        # for i in nums1:         # O(n)
+        #     flag = True
+        #     for j in nums2:     # O(m)
+        #         if i == j:
+        #             flag = False
+        #             break
+        #     if flag:
+        #         if i not in lst_1:      # O(k) — searches lst_1 linearly   # This condition is to prevent Duplicates in the output list  
+        #             lst_1.append(i)
+        
+        # for i in nums2:
+        #     flag = True
+        #     for j in nums1:
+        #         if i == j:
+        #             flag = False
+        #             break
+        #     if flag:
+        #         if i not in lst_2:      # This condition is to prevent Duplicates in the output list
+        #             lst_2.append(i)
+        
+        # return [lst_1, lst_2]
+        
+        # Second Solution ---> Using Set Operations
+        # I converted each list to set, then using Set Operations I can get what's in set_1 and not in set_2 and vice versa
+        # Time Complexity: O(n + m)  Space Complexity: O(n + m) because we made two sets + the list we returned
+
+        set_nums1 = set(nums1)              # O(n)
+        set_nums2 = set(nums2)              # O(m)
+        set_1 = set_nums1 - set_nums2       # O(n) — checks each element of set_nums1 against set_nums2 (O(1) per lookup)
+        set_2 = set_nums2 - set_nums1       # O(m)
+        return [list(set_1), list(set_2)]   # O(n + m) at most
+
+        # Important Note: why converting from list to set is O(n)?! How could we convert a list to Set ?
+            # A set in Python is a hash table under the hood. When you call set(iterable), Python:
+                # 1) Iterates over every element — O(n)
+                # 2) Computes hash(element) for each — O(1) per element
+                # 3) Inserts it into the hash table — O(1) average per element
+                # 4) Duplicates are automatically ignored (same hash + equal value → same bucket)
+
+            # That's why conversion is O(n) and duplicates vanish for free.
+        
