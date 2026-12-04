@@ -1,0 +1,82 @@
+1732. Find the Highest Altitude
+--------------------------------
+
+1) I solved this problem with 3 solutions where every solution enhances the previous one
+   and the fourth solution ---> I got a hint from Claude and then I implemented it myself using the idea of: 'Prefix Sum'
+
+2) Here are the solutions:
+
+class Solution:
+    def largestAltitude(self, gain: list[int]) -> int:
+        # # First Solution: I made the a list of altitudes(heights) from the gain
+        # # Here is the idea: gain = new_height - old_height ---> new_height = old_height + gain
+        # #                                                       altitudes[i+1] = altitudes[i] + gain[i]
+        # # Keeping in mind that the first element in the altitudes must be zero
+        # # After making the list of altitudes, we will sort it desc and take the first element
+
+        # altitudes = [0]*(len(gain) + 1)    # make a list of zeros of n+1 places because len(altitudes) should be greater than len(gain) by 1 ---> because of the 0 at the first
+        # for i in range(len(gain)):                  # O(n)
+        #     altitudes[i+1] = altitudes[i] + gain[i]
+
+        # # sorted_altitudes = sorted(altitudes, reverse=True)
+        # # return sorted_altitudes[0]
+
+        # # we can replace the last two lines with the following just to sort in-place and save some memory
+        # altitudes.sort(reverse=True)        # O(nlogn)
+        # return altitudes[0]
+
+        # # Time Complexity: O(n + nlogn) ----> O(nlogn)
+        # # Space Complexity: O(n)
+
+# -------------------------------------------------------------------------------------
+
+        # # Second Solution: I want to find the maximum of the list without sorting it 
+        # # So I just want to optimize my previous solution and let the time complexity be O(n)
+
+        # altitudes = [0]*(len(gain) + 1)    
+        # for i in range(len(gain)):                  
+        #     altitudes[i+1] = altitudes[i] + gain[i]
+        
+        # max_altitude = altitudes[0]
+        # for i in altitudes:
+        #     if i > max_altitude:
+        #         max_altitude = i
+        
+        # return max_altitude
+
+        # # Time Complexity: O(n + n) = O(n),  Space Complexity: O(n)
+
+# -------------------------------------------------------------------------------
+
+        # Third Solution: Enhancement on the Second Solution ---> I want to use only one loop to get the max_altitude
+
+        # altitudes = [0]*(len(gain) + 1)    
+        # max_altitude = altitudes[0]
+        # for i in range(len(gain)):                  
+        #     altitudes[i+1] = altitudes[i] + gain[i]
+        #     if altitudes[i+1] > max_altitude:
+        #         max_altitude = altitudes[i+1]
+        
+        # return max_altitude
+
+# -----------------------------------------------------------------------------------
+
+        # Fourth Solution: Further Optimization ---> We can get the highest altitude without making a list of altitudes
+            # Key insight: to compute the next altitude, we only ever need the
+            # PREVIOUS altitude, not the entire history. So instead of storing
+            # every altitude in a list (O(n) space), we can keep just two running
+            # variables and update them as we go — O(1) space.
+        
+        max_altitude = 0
+        prev_altitude = 0
+        for i in range(len(gain)):
+            new_altitude = prev_altitude + gain[i]
+            # track the highest altitude seen so far, without needing to look back at any earlier altitude
+            if new_altitude > max_altitude:
+                max_altitude = new_altitude
+            # move forward: today's altitude becomes "previous" for the next iteration
+            prev_altitude = new_altitude
+        
+        return max_altitude
+
+        # Time Complexity: O(n)  , Space Complexity: O(1)
