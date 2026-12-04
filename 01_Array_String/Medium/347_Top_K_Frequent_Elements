@@ -1,0 +1,130 @@
+347. Top K Frequent Elements
+----------------------------
+
+1) I got two solutions for this problem, I built the first solution which is not the optimal solution
+   and in the second solution: Bucket Sort ---> I took a lot of hints from Claude to be able to implement it
+
+2) There is one more solution using: min-Heap but I don't know it
+
+3) Here are the implementations:
+
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        # # First Solution ---> I think it is Brute Force 
+        
+        # # First I will make a HashMap ---> key = element, value = frequency
+        # my_dict = {}
+        # for i in nums:                      # O(n)
+        #     if i not in my_dict.keys():
+        #         my_dict[i] = 1
+        #     else:
+        #         my_dict[i] += 1
+        
+        # # Second I will sort the values (sort the frequencies descendingly so the highest frequencies be first)
+        # sorted_values = sorted(my_dict.values(), reverse=True)      # O(nlogn)
+
+        # # Third: I will pick those 'k' highest frequencies
+        # picked_values = []
+        # for i in range(k):                                      # O (k) 
+        #     picked_values.append(sorted_values[i])
+        
+        # # Now I have the highest frequencies, so I need to get their keys (the opposite to what we did in step 1)
+        # result_lst = []
+        # for key, value in my_dict.items():          # O(nk)
+        #     if value in picked_values:              
+        #         result_lst.append(key)
+        
+        # return result_lst
+
+        # # Overall Time Complexity: O(n + k + nlogn + nk) ---> O(nlogn + nk)  (we can neglect: n + k because they dominated by everything else)
+        # # Why not simplify and say: Time Complexity: O(nlogn) ?! ---> because there is a worst case scenario which happens when --> k = n
+        # # Space Complexity: O(n + k + k + k)  because of we made dict + list + list + list
+
+# ------------------------------------------------------------------------------------
+        # Second Solution: Bucket Sort
+        # I did not come up with this solution on my own, I take a lot of hints from Claude
+        # ---------------------------------------------------------
+        # Approach: Bucket Sort
+        # Key insight: a number's frequency can range from 1 to len(nums).
+        # Since this range is bounded, we can use frequency as an array
+        # index instead of sorting — this avoids the O(n log n) cost of
+        # a sort-based approach and gets us down to O(n).
+        # ---------------------------------------------------------
+        # Let's see an example to understand:
+            # Take nums = [1,1,1,2,2,3], so n = 6.
+
+            # First build your frequency dict like you already know how to do:
+
+            # freq = {1: 3, 2: 2, 3: 1}
+
+            # Now, instead of sorting these values, place each key into the bucket matching its frequency:
+
+            # 1 has freq 3 → goes into buckets[3]
+            # 2 has freq 2 → goes into buckets[2]
+            # 3 has freq 1 → goes into buckets[1]
+
+            # So your buckets list looks like:
+
+            # index:  0    1    2    3    4    5    6
+            # buckets[[], [3], [2], [1], [], [], []]
+        
+            # and to get the top k frequent elements, we will loop on buckets from the end to the beginning and take the elements inside each bucket in case it has elements and put it inside the result_lst and at each time we take an element we reduce the 'k' till it reaches 0 and then we are done
+        
+
+        # Step 1: Count how many times each number appears.
+        freq = {}
+        for i in nums:                  # O(n)                   
+            if i not in freq.keys():
+                freq[i] = 1
+            else:
+                freq[i] += 1
+        
+        # Step 2: Create one bucket per possible frequency (0 to len(nums)).
+        # buckets[f] will hold every number whose frequency equals f.
+
+        # buckets = [[]]*(len(nums)+1)   ---> This will form a lot of problems as this does not create empty list of lists
+        buckets = [[] for _ in range(len(nums) + 1)]        # O(n)
+
+         # Step 3: Place each unique number into its frequency's bucket.
+        for item,frequency in freq.items():                 # O(u)     u: unique elements (not n: all elements)
+            buckets[frequency].append(item)
+        
+        # Step 4: Walk the buckets from highest frequency to lowest,
+        # collecting numbers until we have k of them.
+        result_lst = []
+        for i in range(len(buckets) - 1, -1, -1):           # O(n)
+            # Stop immediately once we've already collected k numbers
+            if k == 0:
+                break
+            if buckets[i]:  # I mean by this: if the bucket is not empty ---> skip empty buckets
+                
+                # loop inside this bucket because it may contain more than 1 item that has the same frequency 
+                for j in range(len(buckets[i])):          
+                    result_lst.append(buckets[i][j])
+                    k -= 1
+                    # To handle the case if one bucket has more items than k
+                    if k == 0:
+                        break
+
+        
+        return result_lst
+
+        # Time Complexity: O(n + n + n + n*freq) ---> O(n + n*freq) ---> worst case if freq=n ---> O(n^2) ---> Wrong
+        # The correction of the upper line: O(n)
+
+        # More Details about Time & Space Complexity:
+            # Time Complexity: O(n)
+            #   - Step 1: O(n)
+            #   - Step 2: O(n)
+            #   - Step 3: O(u), u <= n
+            #   - Step 4: O(n) to walk bucket indices, and the total work
+            #     inside all inner loops combined is O(u) (every unique
+            #     number is appended into exactly one bucket), not O(n)
+            #     per outer iteration. So the whole step is O(n + u) = O(n).
+            #
+            # Space Complexity: O(n)
+            #   - freq dict: O(u)
+            #   - buckets: O(n) (n+1 bucket slots, though most may be empty)
+            #   - result_lst: O(k)
+            
+	
