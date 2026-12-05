@@ -1,3 +1,9 @@
+1. Two Sum
+----------
+
+---> I have 2 solutions for the problem: first one is the brute force ---> O(n^2) using nested for loops
+     and the second one is better ---> I used HashMap ---> O(n)
+
 class Solution(object):
     def twoSum(self, nums, target):
         """
@@ -5,66 +11,21 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        # 3rd Solution --> USING Hashmap(Dictionary) --> time complexity: O(n)
-        my_lst = []
+        # First Solution ---> O(n^2)
+        # for i in range(len(nums)):
+        #     for j in range(i+1, len(nums)):
+        #         if nums[i] + nums[j] == target:
+        #             return [i, j]
+
+        # Second Solution ---> O(n)
         my_dict = {}
         for i in range(len(nums)):
-            complement = target - nums[i]
-            if complement in my_dict:
-                my_lst.append(i)
-                my_lst.append(my_dict[complement])
-                return my_lst
+            wanted = target - nums[i]
+            if wanted in my_dict.keys():
+                return [i, my_dict[wanted]]
+            
             my_dict[nums[i]] = i
         
-        # The "Complement" Concept
-        # For every number you encounter (let's call it x), you aren't 
-        # actually looking for "any" number. You are looking for one specific number: 
-        # The Complement --> complement = target - x
-        # If the target is 10 and your current number is 7, you are specifically hunting for a 3.
-
-        # The Step-by-Step Logic
-        # As you iterate through the array:
-            #1) Calculate the Complement: Subtract the current number from the target.
-            #2) Check the Dictionary: Ask the dictionary: "Have I seen this complement before?"
-                #IF YES: You found the pair! You have the current index, 
-                # and the dictionary gives you the complement's index. Done.
-
-                # IF NO: This number hasn't found its partner yet. Store the current 
-                # number and its index in the dictionary so a future number can find it.
-
-####################################################################
-
-        # 2nd Solution --> time complexity: O(n squared)
-        #--------------
-        # my_lst = []
-        # for i in range(len(nums)):
-        #     for j in range(len(nums)):
-        #         if j == i:
-        #             continue        # In order not to sum the element and itself
-        #         if nums[i] + nums[j] == target:
-        #             my_lst.append(i)
-        #             my_lst.append(j)
-        #             return my_lst
-
-####################################################################
-        
-        # 1st Solution
-        #--------------
-        # counter1 = -1
-        # counter2 = -1
-        # for i in range(len(nums)):
-        #     for j in range(len(nums)):
-        #         if j == i:
-        #             continue
-        #         if nums[i] + nums[j] == target:
-        #             counter1 = i
-        #             counter2 = j
-        #             break
-        #     if counter1 != -1:
-        #         break
-        
-        # if counter1 == -1 and counter2 == -1:
-        #     return None
-        # else:
-        #     return [counter1, counter2]
-        
+        # what we do ?!
+        	# for each value we store the key which is the number and the value is its index
+        	# for each value, before we add it to the dictionary we check if its complement exists or not, if it exists then we return the index of both
