@@ -1,0 +1,118 @@
+268. Missing Number:
+--------------------
+
+1) I solved this problem with 2 Solutions and in the 3rd one I needed a hint from Claude
+	- First Solution ---> using Sorting, Time Complexity O(nlogn), Space Complexity O(1)
+	- Second Solution --> using Set, Time Complexity O(n), Space Complexity O(n)
+	- Third Solution ---> using Math Formula, Time Complexity O(n), Space Complexity O(1)
+
+2) There is a 4th solution using: XOR (Bitwise) ----> I don't know it and I need to search on this topic and learn it
+
+3) Here are the solutions:
+
+
+class Solution:
+    def missingNumber(self, nums: list[int]) -> int:
+        # # First Solution ---> using Sorting
+        # # Time Complexity: O(nlogn + n) ---> O(nlogn)
+        # # Space Complexity: O(1) because we sorted the list in-place
+
+        # # Sort the array and then make a for loop
+        # # Better explanation:
+        #     # Approach: sort the array, then check if each index matches its value.
+        #     # Since nums should contain all numbers from 0 to n with exactly one
+        #     # missing, once sorted, nums[i] should equal i at every position -- UNTIL we hit the missing number
+
+        # nums.sort()
+
+        # # Walk through the sorted array comparing each value to its expected index
+        # for i in range(len(nums)):
+        #     # If the value at index i isn't i itself, then i is the missing number
+        #     if nums[i] != i:
+        #         return i
+        
+        # # Why this line of code ?! ---> to handle a special case
+        #     # If every nums[i] == i for the whole array, the missing number must be
+        #     # the one right after the last index, i.e., n itself (e.g., [0,1,2] -> 3)
+        # return len(nums)
+
+# ---------------------------------------------------------------------------------------------------
+
+        # # Let's think in another solution to make Time Complexity: O(n)
+        # # Second Solution ---> using Set
+        # # I will make a set from nums, then make a for loop and for each each element I can check if it is in the set or not
+        # # and this check is O(1) because I use HashSet
+
+        # # Time Complexity: O(n + n + 1) ---> O(n)
+        # # n: to convert a list to set, n: to the for loop, 1: to the lookup in the HashSet
+        # # Space Complexity: O(n)  because of the HashSet we built
+
+
+        # my_set = set(nums)
+        # for i in range(len(nums)):
+        #     if i not in my_set:
+        #         return i
+        
+        # return len(nums)
+
+# -------------------------------------------------------------------------------------------
+
+        # Third Solution: Think of a solution to the Follow up:
+            # Could you implement a solution using only O(1) extra space complexity and O(n) runtime complexity?
+        
+        # in this solution I got a hint from Claude on the idea of the Sum Formula
+        # Time Complexity: O(n)  & Space Complexity: O(1)   because I built no more data structure
+
+        # Here is an explanation of the solution:
+            # Third Solution ---> using Gauss's sum formula ---> (n*(n+1))//2
+            # The array should contain every number from 0 to n exactly once.
+            # If we know what that "complete" sum should be, and we compare it
+            # to the actual sum of what's in nums, the gap between them is exactly the missing number.
+        
+        n = len(nums)
+        act_sum = (n*(n+1))//2
+        lst_sum = 0
+        for i in nums:
+            lst_sum += i
+        
+        if act_sum == lst_sum:
+            return 0
+        else:
+            return (act_sum - lst_sum)
+        
+        # I don't need the above 4 lines ---> I can replace them with only this: return (act_sum - lst_sum)
+
+
+        # # Here is a version of the code which has more comments if something is unclear:
+
+        # n = len(nums)
+
+        # # Expected sum of 0 + 1 + 2 + ... + n, using the closed-form formula
+        # # for the sum of the first n natural numbers: n*(n+1)/2
+        # act_sum = (n * (n + 1)) // 2
+
+        # # Actual sum of the numbers that are present in nums
+        # lst_sum = 0
+        # for i in nums:
+        #     lst_sum += i
+
+        # # If both sums match, nothing was "shifted" -- meaning the missing
+        # # number must be 0 (adding 0 never changes a sum)
+        # if act_sum == lst_sum:
+        #     return 0
+        # else:
+        #     # Otherwise, the difference between the expected and actual sum
+        #     # is precisely the value that's missing
+        #     return (act_sum - lst_sum)
+
+
+        # Another Simplified version of the previous code:
+
+        # n = len(nums)
+        # act_sum = (n * (n + 1)) // 2
+        # lst_sum = sum(nums)  # Python's built-in sum() does the loop for you
+        # return act_sum - lst_sum
+            
+# ------------------------------------------------------------------------
+        # Fourth Solution ---> using: XOR (Bitwise)
+        # This solution exists but I don't know it ---> maybe later we are gonna think about it
