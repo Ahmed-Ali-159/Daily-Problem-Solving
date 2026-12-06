@@ -1,0 +1,88 @@
+169. Majority Element
+---------------------
+
+1) I solved this problem with 3 solutions, I came up with 2 but the third one I took a hint from Claude and implemented it
+
+2) First Solution: using HashMap
+   Second Solution: Enhancement on the first solution
+   Third Solution: Boyer-Moore Majority Vote Algorithm ---> I didn't know it but as soon as I get the idea, I implemented it
+
+3) Here are the solutions:
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        # # First Solution ---> using HashMap
+        # # Time Complexity: O(n)  ,  Space Complexity: O(n)
+
+        # # Idea: count how often each number appears, then return the number with the highest count
+        
+        # freq = {}
+        # for i in nums:              # O(n)
+        #     if i in freq.keys():    # O(1)
+        #         freq[i] += 1
+        #     else:
+        #         freq[i] = 1
+
+        # max_freq = 0
+        # majority_element = nums[0]     # placeholder only; always overwritten on the first iteration since every count is >= 1
+        # for k, v in freq.items():   # O(n)
+        #     if v > max_freq:
+        #         majority_element = k
+        #         max_freq = v
+        
+        # return majority_element
+
+# ---------------------------------------------------------------------
+
+        # # Second Solution: Enhancement on the first solution
+        # # Important Note: You don't need the second pass. The majority element is the first one whose count exceeds n // 2, so you can return as soon as you see that.
+
+        # # Time Complexity: O(n), Space Complexity: O(n)
+
+        # freq = {}
+        # for i in nums:
+        #     if i in freq.keys():
+        #         freq[i] += 1
+        #     else:
+        #         freq[i] = 1
+
+        #     if freq[i] > (len(nums)//2):
+        #         return i
+        
+# -----------------------------------------------------------------------------
+
+        # Third Solution ---> Boyer-Moore Majority Vote Algorithm
+        # Trying to solve the Follow-up: Could you solve the problem in linear time and in O(1) space?
+
+        # I didn't solve it from the first shot ---> I needed a hint from Claude
+        # Here is the hint:
+            # Keep just one candidate and one count: a matching number adds a supporter, a different number cancels one, and when nobody is left (count = 0) the next number takes over.
+
+            # Let's take an example to understand:
+            
+            # Try it by hand on [2,2,1,1,1,2,2]. Go left to right and write down the candidate and count after each number:
+                # Read 2: nobody is standing yet, so 2 is the candidate with count 1.
+                # Read 2: it matches the candidate, so the count goes up to 2.
+                # Read 1: it's different from the candidate 2. What happens to the count?
+                # Keep going. What do you do when the count reaches 0 and a new number arrives?
+            # Fill in the candidate and count after each step. The only decision you need to figure out is what to do when the count is 0.
+
+        # Time Complexity: O(n)  ,   Space Complexity: O(1)
+
+        candidate = nums[0]         # start with the first element as the candidate
+        count = 1                   # it has one supporter (itself)
+        for i in range(1, len(nums)):
+            if nums[i] == candidate:
+                count += 1              # same as the candidate -> gains a supporter
+            else:
+                count -= 1              # different -> cancels out one supporter
+            if count < 0:
+                # The old candidate was fully cancelled out (count hit 0 earlier),
+                # so start fresh with the current element as the new candidate.
+                candidate = nums[i]
+                count = 1
+        
+        return candidate
+
+
+
