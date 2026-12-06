@@ -1,0 +1,127 @@
+128. Longest Consecutive Sequence
+----------------------------------
+
+1) It was a very hard problem for me
+   I solved it first but with Time Complexity O(nlogn) and there was a bug in the solution ---> then I got a hint to modify it
+   But there is a requirement in the problem ---> Time Complexity must be O(n)
+   I couldn't make the time complexity be O(n) ----> I took a lot of hints from Claude
+
+2) First Solution ---> using Sorting
+   Second Solution --> using Sorting but handled the bug in the 1st solution
+   Third Solution ---> using HashSet to make the Time Complexity O(n)
+        There is a good idea in the 3rd solution ---> a while loop inside a for loop ---> not always O(n^2), it can be O(n) !!!
+
+3) Here are the solutions:
+
+class Solution:
+    def longestConsecutive(self, nums: list[int]) -> int:
+        # # First Solution ---> using Sorting
+        # # This answer is correct but it doesn't have the time complexity required ---> it's O(nlogn)
+        # sorted_nums = sorted(nums)
+        # # nums.sort():
+        # count = 1
+        # for i in range(len(sorted_nums) - 1):
+        #     if (sorted_nums[i+1] - sorted_nums[i] == 1):
+        #         count += 1
+        
+        # return count
+
+# -----------------------------------------------------------------------------
+
+        # # The previous solution is not accurate, it will fail in this case: [1,2,6,7,8] ---> it will return 2 while the answer is 3
+        # # Second Solution: Modification of the first solution
+        # # We need to have 2 variables ---> Longest Common Subsequence(LCS) and Current Common Subsequence(CCS)
+
+        # # Handle the base case
+        # if (len(nums) == 0) or (len(nums) == 1):
+        #     return len(nums)
+
+        # sorted_nums = sorted(nums)
+        # LCS = 1
+        # CCS = 1
+        # for i in range(len(sorted_nums) - 1):
+        #     # To handle the case in which there are equal elements in the nums
+        #     if (sorted_nums[i+1] == sorted_nums[i]):
+        #         continue
+            
+        #     if (sorted_nums[i+1] - sorted_nums[i] == 1):
+        #         CCS += 1
+        #     else:
+        #         if (CCS > LCS):
+        #             LCS = CCS
+                
+        #         CCS = 1
+        # if (CCS > LCS):
+        #     LCS = CCS
+        
+        # return LCS
+
+# -------------------------------------------------------------------------
+
+        # Third Solution ---> Hash Set (O(n) time, O(n) space)
+        # It is very hard, I struggled a lot with it and get a lot of hints from Claude
+
+        # Hints / Idea:
+            # 1. Sorting is only a way to find out which numbers are neighbours. A set answers "does x + 1 exist?" in O(1), so no sorting is needed.
+            # 2. Think of the numbers as train cars: a "train" is a chain of consecutive numbers (1 -> 2 -> 3 -> 4).
+            # 3. Only measure a chain from its FRONT (a number whose predecessor num - 1 is NOT in the set). Numbers in the middle are skipped.
+            # 4. From each front, walk upward while num + 1 exists and count the steps.
+            # 5. Why it's O(n): chains don't overlap and each has one start, so every
+            #    number is walked over at most once in total, even with a while loop
+            #    inside a for loop.
+
+        # Handle the base cases (empty array -> 0, single element -> 1)
+        if (len(nums) == 0) or (len(nums) == 1):
+            return len(nums)
+        
+        # The set gives O(1) lookups and removes duplicates automatically
+        set_nums = set(nums)
+        
+        # Step 1: collect the start of every chain (a number is a start if num - 1 is not in the set)
+        starters = []
+        for num in set_nums:
+            if (num - 1) not in set_nums:
+                starters.append(num)
+        
+        longest_count = 1       # best chain length found so far
+        current_count = 1       # length of the chain being measured (the start itself counts as 1)
+
+        # Step 2: walk upward from each start and measure its chain
+        for num in starters:
+            while (num+1) in set_nums:  # next number in the chain exists
+                current_count += 1
+                num += 1
+            
+            # Keep the longest chain seen so far
+            if current_count > longest_count:
+                longest_count = current_count
+            
+            current_count = 1       # reset for the next chain
+        
+        return longest_count
+        
+
+        # Very Important Question: How a while loop inside a for loop will give us O(n) Time Complexity ?!!
+            # The while loop only starts at the beginning of a chain, and chains share no numbers. 
+            # So every number is walked over at most once in total, not once per outer iteration.
+
+            # Total work is at most n steps for the for loop plus n steps for all the while loops combined, which is O(n).
+
+            # Example:
+            #---------
+            
+            # Take {1, 2, 3, 10} (n = 4).
+
+            # Chains: 1 → 2 → 3 and 10. They share no numbers.
+
+            # The for loop visits each number once, which is 4 visits:
+
+            # 1: no 0 in the set, so it's a chain start. The while walks to 2, then 3, then stops (4 isn't in the set). That's 2 steps.
+            # 2: 1 is in the set, so skip. 0 steps.
+            # 3: 2 is in the set, so skip. 0 steps.
+            # 10: 9 isn't in the set, so it's a chain start. 11 isn't in the set either, so the while doesn't move. 0 steps.
+
+            # Total: 4 visits from the for loop plus 2 steps from the while loop, which is 6 operations for n = 4.
+
+            # Numbers 2 and 3 were stepped on once, by the walk from 1, and never again. If the while had started from 2 or 3 as well, it would have re-walked the same numbers. The "is num - 1 in the set?" check prevents that.
+        
