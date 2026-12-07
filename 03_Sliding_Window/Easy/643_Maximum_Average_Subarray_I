@@ -1,0 +1,24 @@
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        # First Solution ---> using Sliding Window  (fixed size = k)
+
+        # Idea: all windows have the same length k, so the window with the
+        #       maximum average is the one with the maximum SUM. I compare
+        #       sums while sliding, and divide by k only once at the end.
+
+        # Time Complexity: O(n)
+        # Space Complexity: O(k) because of the slice below (O(1) if the first sum is done without slicing)
+
+        left = 0                                # start index of the current window 
+        right = left + k - 1                    # end index of the current window (inclusive)
+        curr_sum = sum(nums[left:right + 1])    # sum of the first window
+        max_sum = curr_sum
+        while right < len(nums)-1:              # stop when the window reaches the last element
+            curr_sum -= nums[left]              # remove the element leaving the window
+            left += 1                           # slide the window one step to the right
+            right += 1                          
+            curr_sum += nums[right]             # add the element entering the window
+            if curr_sum > max_sum:              # is this window better than the best so far?
+                max_sum = curr_sum
+            
+        return max_sum*1.0/k                    # convert the best sum to the best average
