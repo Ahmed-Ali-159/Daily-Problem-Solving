@@ -1,0 +1,61 @@
+121. Best Time to Buy and Sell Stock
+-------------------------------------
+
+1) I solved this problem using 2 solutions
+	First Solution ---> Brute Force ---> O (n^2) ---> which throws an error: Time Limit Exceeded
+	Second Solution --> using only two variables (running minimum) ---> O(n)
+		I got an hint here from Claude to solve it this way
+
+2) Here are the solutions:
+
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        # # First Solution ---> Brute Force
+        # # Time Complexity: O(n^2) ---> That's why I get the error: Time Limit Exceeded
+
+        # # Idea: try every pair (buy day i, sell day j) where j comes after i, and keep the largest profit found.
+
+        # max_profit = 0
+        # for i in range(len(prices)):
+        #     for j in range(i+1, len(prices)):
+        #         if prices[j] - prices[i] > max_profit:
+        #             max_profit = prices[j] - prices[i]
+        
+        # return max_profit
+
+# -------------------------------------------------------------------------------------------
+
+        # Second Solution ---> I got a hint from Claude ---> One pass (running minimum)
+
+        # Idea: for any selling day, the best buying day is the day with the
+        #       lowest price seen so far. So I only need to remember that
+        #       lowest price instead of re-checking every earlier day.
+
+        # Time Complexity: O(n)  ,  Space Complexity: O(1)
+
+        # lowest_price = prices[0]
+        # max_profit = 0                  # best profit found so far (0 if no profit is possible)
+        # for price in prices:
+        #     if price < lowest_price:
+        #         # Today is cheaper than any previous day, so it becomes the new
+        #         # best buying day. Selling today would give no profit, so skip the profit check.
+        #         lowest_price = price
+        #     else:
+        #         if price - lowest_price > max_profit:
+        #             max_profit = price - lowest_price
+        
+        # return max_profit
+
+        # More Readable Solution
+
+        buy = prices[0]         # The time when we buy
+        sell = prices[0]        # The time when we sell
+        profit = 0
+        for sell in prices:
+            if sell < buy:
+                buy = sell
+            
+            if (sell - buy) > profit:
+                profit = sell - buy
+        
+        return profit
