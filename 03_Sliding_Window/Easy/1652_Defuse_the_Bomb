@@ -1,0 +1,43 @@
+1652. Defuse the Bomb
+---------------------
+
+1) I solved this problem with 1 solution which is the Brute Force Solution
+   But there is a better solution using Sliding Window ---> I still need to think of it
+
+2) This problem will let you deal with CIRCULAR ARRAY ---> it is tricky when you want to get the following element or the previous one
+
+3) Here is the solution:
+
+class Solution:
+    def decrypt(self, code: list[int], k: int) -> list[int]:
+        # First Solution ---> Brute Force: for each index, add its |k| neighbors (not sliding window)
+        # I got a note from Claude to deal with Circular Array
+            # Circular array: the element after the last one is the first one.
+            # For an array of size n:
+                # Next element:     (i + 1) % n
+                # Previous element: (i - 1 + n) % n (adding n avoids a negative result, which C++ would otherwise give you)
+                # Example: With n = 5, moving forward from index 4 gives (4 + 1) % 5 = 0, so you wrap around.
+        
+        # Time Complexity: O (n*|k|) which is O(n^2) in the worst case since |k| <= n - 1 
+        # Space Complexity: O(n)
+
+        decrypted_code = [0]*len(code)
+
+        if k == 0:
+            return decrypted_code
+        
+        for i in range(len(code)):
+                if k > 0:
+                    # Next k elements: indices i+1 ... i+k
+                    for j in range(i+1, i+1+k):
+                        decrypted_code[i] += code[(j)%len(code)]
+                elif k < 0:
+                    # Previous |k| elements: indices i-1 down to i+k
+                    # The stop is i-1+k (excluded). k is negative, so +k moves left  (Why: +k not -k ?!! ---> because k is already -ve so plus means minus)
+                    for j in range(i-1, i-1+k, -1):        
+                        decrypted_code[i] += code[(j+len(code))%len(code)]
+
+        return decrypted_code
+
+
+        
