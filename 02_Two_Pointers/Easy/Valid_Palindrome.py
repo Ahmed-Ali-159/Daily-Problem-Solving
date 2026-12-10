@@ -1,22 +1,30 @@
-class Solution(object):
-    def isPalindrome(self, s):
-        """
-        :type s: str
-        :rtype: bool
-        """
-        lower_s = s.lower()             # lower all characters
-        
-        # Keep the character 'c' ONLY if it is alphanumeric
-        clean_s = "".join(c for c in lower_s if c.isalnum())
+125. Valid Palindrome
+----------------------
 
-        first = 0
-        last = len(clean_s) - 1
-        while first < last:
-            if clean_s[first] != clean_s[last]:
+1) I solved this problem with 1 solution ---> Two Pointers (left & right)
+
+2) Here is the solution:
+
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        # First Solution ---> Two Pointers
+        # Time Complexity: O(n/2) = O(n)
+        # Space Complexity: 
+        
+        # To remove the non-alphanumeric characters ---> isalnum()
+        # , and to change from upper case to lower case
+        
+        new_s = ''.join(c for c in s if c.isalnum()).lower()
+
+        left = 0
+        right = len(new_s) - 1
+        
+        while left <= right:                # exit the loop when the left pointer exceeds the right pointer
+            if new_s[left] != new_s[right]:
                 return False
-            first += 1
-            last -= 1
+            
+            left += 1       # Move the left pointer one step forward
+            right -= 1      # Move the right pointer one step backward
+        
         return True
-        
-        
         
