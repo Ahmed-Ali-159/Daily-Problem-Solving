@@ -1,0 +1,69 @@
+26. Remove Duplicates from Sorted Array
+----------------------------------------
+
+1) I solved this problem using 3 Solutions ---> one Optimized using Two Pointers and the other two are Brute Force
+
+2) Here are the solutions:
+
+class Solution:
+    def removeDuplicates(self, nums: list[int]) -> int:
+        # First Solution ---> using: Two Pointers (Fast & Slow)
+        # Time Complexity: O(n)
+        # Space Complexity: O(1)
+        # I didn't solve this example from scratch ---> ChatGPT gave me this example when it wants to explain the concept of Two Pointers
+
+        # Here is the idea:
+            # Since the array is sorted, duplicates of any value are always adjacent — so 
+            # comparing a new element only to the last kept (unique) element is enough to 
+            # detect a duplicate, no need to search further back. 
+            # slow marks the end of the unique prefix built so far; fast scans ahead for the next distinct value, 
+            # and shifts it into place right after slow.
+
+        slow = 0
+
+        for fast in range(1, len(nums)):
+            if nums[fast] != nums[slow]:
+                nums[slow+1] = nums[fast]       # Note we use: (slow + 1) not slow
+                slow += 1
+        
+        return (slow + 1)
+
+# -------------------------------------------------------------------------
+
+        # # Second Solution ---> Brute Force
+        # # I will get the set then change it into list then sort it then move these elements to the original array
+        # # Time Complexity: O(n + klogk)
+        # # Space Complexity: O(k + k) = O(k)     k: No. of unique elements
+        
+        # my_set = set(nums)          # O(n)
+        # sorted_lst = list(my_set)   # O(k)
+        # sorted_lst.sort()           # O(klogk)
+
+        # for i in range(len(sorted_lst)):    # O(logk)
+        #     nums[i] = sorted_lst[i]
+
+        # return len(sorted_lst)
+
+# ------------------------------------------------------------
+
+        # # Third Solution ---> Brute Force but with less time complexity
+        # # Time Complexity: O(n)
+        # # Space Complexity: O(k)    k: No. of unique elements
+        
+        # # Idea:
+        #     # I built a dict of unique values in the array then using those values I updated the original array
+
+        # my_dict = {}
+        # for num in nums:                # O(n)
+        #     if num not in my_dict:      # O(1)
+        #         my_dict[num] = 1       # Put 1 or any value it does not matter
+
+        # length = len(my_dict.keys())
+
+        # i = 0
+        # for num in my_dict.keys():      # O(n)
+        #     nums[i] = num
+        #     i += 1
+        
+        # return length
+            
