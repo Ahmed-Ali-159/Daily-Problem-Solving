@@ -1,0 +1,34 @@
+167. Two Sum II - Input Array Is Sorted
+----------------------------------------
+
+1) I solved this problem with 1 Solution ---> using: Two Pointers (Opposite Directions)
+
+2) Here is the solution:
+
+class Solution:
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        # First Solution ---> using: Two Pointers (Opposite Direction)
+        # Time Complexity: O(n)
+        # Space Complexity: O(1)
+
+        # Here is the idea:
+            # Since the array is sorted, moving left forward only increases the sum, and moving right backward only decreases it. 
+            # So if the current sum is too small, left is the one that must move; 
+            # if it's too large, right is the one that must move — 
+            # this lets us safely discard one end at a time instead of checking every pair.
+
+        left = 0
+        right = len(numbers) - 1
+
+        while left < right:     # Not 'less than or equal' to guarantee that we won't use the same element twice
+            if numbers[left] + numbers[right] == target:
+                return [left + 1, right + 1]    # We add 1 because the problem said: 1-indexed array
+            
+            # less than ---> then we need to increase ---> then we move the left one step forward
+            elif numbers[left] + numbers[right] < target:
+                left += 1
+            
+            # greater than ---> then we need to decrease ---> then we move the right one step backwards
+            else:
+                right -= 1
+        
