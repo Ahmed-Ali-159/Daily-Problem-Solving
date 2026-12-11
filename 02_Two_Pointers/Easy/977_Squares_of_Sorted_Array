@@ -1,0 +1,48 @@
+977. Squares of a Sorted Array
+-------------------------------
+
+1) I solved this problem with 2 solutions:
+	1st Solution ---> Naive Solution ---> Square each element and then sort the array ---> O(nlogn)
+	2nd Solution ---> using: Two Pointers ----> make the solution: O(n)
+
+I got a hint from Claude to do the second solution
+
+2) Here are the two solutions:
+
+class Solution:
+    def sortedSquares(self, nums: list[int]) -> list[int]:
+        # # First Solution ---> Brute Force ---> square each element then sort the array
+        # # Time Complexity: O(nlogn)
+        # for i in range(len(nums)):      # O(n)
+        #     nums[i] = nums[i]*nums[i]
+        
+        # nums.sort()         # O(nlogn)
+        # return nums
+
+        # Second Solution ---> Using Two Pointers
+        # I got a hint from Claude then I solve it with my pen then implement the code
+        # Here is the hint: 
+            # Since the array is sorted but can contain negatives, the largest squared values can only come 
+            # from the two ends of the array — either the most negative number or the most positive number.
+        
+        # Time Complexity: O(n)
+        # Space Complexity: O(n)
+
+        left = 0
+        right = len(nums) - 1
+
+        sqr_lst = [0]*len(nums)
+
+        for i in range(len(nums) - 1, -1, -1):
+            if nums[right]**2 > nums[left]**2:
+                sqr_lst[i] = nums[right]**2
+                right -= 1
+            else:
+                sqr_lst[i] = nums[left]**2
+                left += 1
+        
+        return sqr_lst
+
+
+
+        
