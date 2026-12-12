@@ -1,0 +1,57 @@
+283. Move Zeroes
+----------------
+
+1) I solved this problem with 1 Solution using ---> Two Pointers (Fast & Slow)
+
+2) Here is the solution:
+
+class Solution:
+    def moveZeroes(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        # # First Trial ---> wasn't correct because I didn't handle some cases
+            # I didn't correctly maintain the slow pointer's position.
+            # The slow pointer should always point to the position of the
+            # next zero that needs to be replaced by a non-zero element.
+
+        # slow = 0
+
+        # for fast in range(1, len(nums)):
+        #     if nums[fast] != 0 and nums[slow] == 0:
+        #         temp = nums[slow]
+        #         nums[slow] = nums[fast]
+        #         nums[fast] = temp
+        #         slow += 1
+        
+# ----------------------------------------------------------------------
+
+        # Second Trial ---> using Two Pointers(Slow & Fast)
+        # Time Complexity: O(n)
+        # Space Complexity: O(n)
+        # The idea:
+            # - slow: Points to the position where the next non-zero element should be placed.
+            # - fast: Iterates through the array to find non-zero elements.
+            # If nums[slow] is non-zero, move slow forward because this position is already correct.
+            # If nums[slow] is zero and nums[fast] is non-zero, swap them and move slow forward.
+
+        slow = 0
+        
+        for fast in range(len(nums)):
+            if nums[slow] != 0:
+                slow += 1
+                continue
+            
+            if nums[fast] != 0:
+                temp = nums[slow]
+                nums[slow] = nums[fast]
+                nums[fast] = temp
+                slow += 1
+        
+        # important optimization — Follow-up question: Could you minimize the total number of operations done?
+            # we can minimize operations by using ---> assignment instead of swapping
+                    # if nums[fast] != 0:
+                    #     nums[slow] = nums[fast]
+                    #     nums[fast] = 0
+                    #     slow += 1
+                    
