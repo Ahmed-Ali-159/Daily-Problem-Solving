@@ -1,0 +1,38 @@
+349. Intersection of Two Arrays
+--------------------------------
+
+1) I solved this problem with 2 solutions
+	1st solution ---> using sets
+	2nd solution ---> ChatGPT helped me with it because I didn't what is the built-in function I should use here
+
+2) Here are the two solutions:
+
+class Solution:
+    def intersection(self, nums1: list[int], nums2: list[int]) -> list[int]:
+        # # First Solution ---> Using Sets
+        # # Idea:
+        #     # 1. Convert both arrays into sets to remove duplicates.
+        #     # 2. Iterate through the first set.
+        #     # 3. Check if each element exists in the second set.
+        #     # 4. If it exists, add it to the result.
+        # # Time Complexity: O(n + m)     n: len(nums1), m: len(nums2)
+        # # Space Complexity: O(n + m)
+
+        # set1 = set(nums1)           # O(n)
+        # set2 = set(nums2)           # O(m)
+        # my_lst = []
+
+        # for i in set1:
+        #     if i in set2:
+        #         my_lst.append(i)
+        
+        # return my_lst
+
+# -------------------------------------------------------
+
+        # Second Solution ---> using Python built-in operation
+        
+        return list(set(nums1) & set(nums2))
+
+        # Note that: '&' operator returns the intersection of two sets.
+        
