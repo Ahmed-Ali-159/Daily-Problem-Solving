@@ -1,0 +1,95 @@
+88. Merge Sorted Array
+----------------------
+
+1) I solved this problem with 3 solutions
+	1st solution ---> using Two Pointers 
+	2nd solution ---> enhancement on the first solution (restructuring the code)
+	3rd solution ---> merge then sort
+
+2) Here are the solutions:
+
+class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
+        # # First Solution ---> using: Two Pointers 
+        # # Time Complexity: O(n + m)
+        # # Space Complexity: O(m)
+        # # Here is my approach:
+        #     # 1. Create a new array arr1 containing only the first m elements of nums1.
+        #     # 2. Initialize two pointers:
+        #     #       - ptr1: points to the current element in arr1.
+        #     #       - ptr2: points to the current element in nums2.
+        #     # 3. Compare the elements at both pointers.
+        #     # 4. Insert the smaller element into nums1.
+        #     # 5. Move the corresponding pointer forward.
+        #     # 6. If one array finishes, copy the remaining elements from the other array.
+
+        # arr1 = []               
+        # for i in range(m):                  # Space Complexity: O(m)    
+        #     arr1.append(nums1[i])
+        
+        # ptr1 = 0
+        # ptr2 = 0
+        # i = 0
+        # while i < len(nums1):               # O(n + m) because the length equals: m + n
+        #     if ptr1 < m and ptr2 < n:
+        #         if arr1[ptr1] <= nums2[ptr2]:
+        #             nums1[i] = arr1[ptr1]
+        #             ptr1 += 1
+        #         else:
+        #             nums1[i] = nums2[ptr2]
+        #             ptr2 += 1
+        #     elif ptr1 >= m and ptr2 < n:
+        #         nums1[i] = nums2[ptr2]
+        #         ptr2 += 1
+            
+        #     elif ptr1 < m and ptr2 >= n:
+        #         nums1[i] = arr1[ptr1]
+        #         ptr1 += 1
+            
+        #     i += 1
+
+# -----------------------------------------------------------------------------
+
+        # # Second Solution ---> a better version of the first solution
+        #     # There are two improvements:
+        #     #     - Your while loop has three conditional branches that can be simplified.
+        #     #     - You don't need to create a separate array and copy the first m elements if you use a different approach.
+        
+        # # Idea:
+        # # 1. Copy the first m elements of nums1 into a temporary array.
+        # # 2. Use two pointers to compare elements from both arrays.
+        # # 3. Insert the smaller element into nums1.
+        # # 4. If one array finishes, copy the remaining elements.
+
+        # arr1 = nums1[:m]
+
+        # ptr1 = 0
+        # ptr2 = 0
+
+        # for i in range(m + n):
+
+        #     if ptr1 < m and (ptr2 >= n or arr1[ptr1] <= nums2[ptr2]):
+        #         nums1[i] = arr1[ptr1]
+        #         ptr1 += 1
+            
+        #     else:
+        #         nums1[i] = nums2[ptr2]
+        #         ptr2 += 1
+            
+        #     # - If arr1 still has elements AND either:
+        #             # - nums2 has finished, OR
+        #             # - The current element in arr1 is smaller than or equal to the current element in nums2.
+        #         # Then take the element from arr1.
+        #     # - Otherwise, take the element from nums2.
+
+# -----------------------------------------------------------------------------------------
+
+        # Third Solution ---> merge the two arrays and then sort ---> less optimized
+        # Time Complexity: O((n+m)log(n+m))
+        
+        nums1[m:] = nums2
+        nums1.sort()
+        
