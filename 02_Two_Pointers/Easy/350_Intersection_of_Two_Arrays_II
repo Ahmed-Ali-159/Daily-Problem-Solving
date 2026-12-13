@@ -1,0 +1,203 @@
+350. Intersection of Two Arrays II
+-----------------------------------
+
+1) I solved this problem with 3 solutions
+	1st Solution ---> using Sorting then Two Pointers
+	2nd Solution ---> using Hash Map
+	3rd Solution ---> using Hash Map (optimization on the second solution)
+
+2) There is a very important idea I learned from this problem ---> How to implement: 'Batch Processing' in Code and when we may need it
+   This idea comes from the follow-up question
+
+3) Here are the solutions:
+
+class Solution:
+    def intersect(self, nums1: list[int], nums2: list[int]) -> list[int]:
+        # # First Solution ---> Sorting + Two Pointers
+        # # Time Complexity: O(nlogn + mlogm)     n: len(nums1), m: len(nums2)
+                
+        # # Idea:
+        #     # 1. Sort both arrays.
+        #     # 2. Use two pointers to traverse both arrays.
+        #     # 3. If the elements are equal, add the element to the result and move both pointers forward.
+        #     # 4. If nums1[ptr1] < nums2[ptr2], move ptr1 forward.
+        #     # 5. Otherwise, move ptr2 forward.
+        #     # 6. Stop when one of the arrays is fully traversed.
+        
+        # nums1.sort()
+        # nums2.sort()
+
+        # ptr1 = 0
+        # ptr2 = 0
+
+        # my_lst = []
+
+        # while ptr1 < len(nums1) and ptr2 < len(nums2):
+        #     if nums1[ptr1] == nums2[ptr2]:
+        #         my_lst.append(nums1[ptr1])
+        #         ptr1 += 1
+        #         ptr2 += 1
+            
+        #     elif nums1[ptr1] < nums2[ptr2]:
+        #         ptr1 += 1
+            
+        #     else:
+        #         ptr2 += 1
+        
+        # return my_lst
+
+# -----------------------------------------------------------------------------------
+        
+        # # Second Solution ---> using Hash Map
+        # # Time Complexity: O(n + m)
+        # # Space Complexity: O(n + m)
+
+        # # Idea:
+        #     # 1. Create two Hash Maps to store the frequency of each element in both arrays.
+        #     # 2. Iterate through nums1 and check if the current element exists in both Hash Maps and has a remaining frequency greater than 0.
+        #     # 3. If so, add it to the result and decrement its frequency in both Hash Maps.
+        #     # 4. Return the result.
+
+        # my_dict1 = {}
+        # my_dict2 = {}
+
+        # for i in nums1:             # O(n)
+        #     if i in my_dict1:
+        #         my_dict1[i] += 1
+        #     else:
+        #         my_dict1[i] = 1
+
+        # for j in nums2:             # O(n)
+        #     if j in my_dict2:
+        #         my_dict2[j] += 1
+        #     else:
+        #         my_dict2[j] = 1
+        
+        # my_lst = []
+        # for i in nums1:             # O(n)
+        #     if i in my_dict1 and i in my_dict2:
+        #         if my_dict1[i] > 0 and my_dict2[i] > 0:
+        #             my_lst.append(i)
+        #             my_dict1[i] -= 1
+        #             my_dict2[i] -= 1
+        
+        # return my_lst
+
+# ---------------------------------------------------------------------------------
+
+        # Third Solution ---> You actually don't need two dictionaries! ---> One is enough
+
+        my_dict1 = {}
+
+        for i in nums1:            
+            if i in my_dict1:
+                my_dict1[i] += 1
+            else:
+                my_dict1[i] = 1
+        
+        my_lst = []
+        for j in nums2:
+            if j in my_dict1 and my_dict1[j] > 0:
+                my_lst.append(j)
+                my_dict1[j] -= 1
+        
+        return my_lst
+
+# -----------------------------------------------------------------------------
+
+        # Follow-up: What if nums1's size is small compared to nums2's size? Which algorithm is better?
+            # When one array is significantly smaller, build the Hash Map using the smaller array.
+            # Why is this better?
+                # Suppose:
+                #   - nums1 has 100 elements.
+                #   - nums2 has 100,000 elements.
+                # Building the Hash Map using nums1 requires much less memory than building it using nums2.
+        
+        # Follow-up: What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements into the memory at once?
+            # use ---> Chunk Processing (Batch Processing).
+            # The idea is:
+                # 1. Build a frequency Hash Map using nums1 (assuming it fits in memory).
+                # 2. Read nums2 from disk in small chunks instead of loading the entire array.
+                # 3. For each chunk:
+                #       - Iterate through its elements.
+                #       - Check whether each element exists in the Hash Map and has a remaining frequency greater than zero.
+                #       - If so, add it to the result and decrement its frequency.
+                # 4. Continue until all chunks have been processed.
+        
+        # Important question: how could I read nums2 in small chunks in code ?
+            # You can use Python's read() method to read a file in small chunks instead of loading the entire file into memory.
+
+            # Let's assume nums2 is stored in a text file, with one integer per line.
+            # 1. Example of nums2.txt
+                    2
+                    2
+                    2
+                    3
+                    4
+                    1
+
+            # 2. Read the file in chunks
+                # You can use a generator to read k elements at a time:
+                    # def read_chunks(file_path, chunk_size):
+                    #     with open(file_path, "r") as file:
+                    #         while True:
+                    #             chunk = []
+
+                    #             for _ in range(chunk_size):
+                    #                 line = file.readline()
+
+                    #                 if not line:
+                    #                     break
+
+                    #                 chunk.append(int(line.strip()))
+
+                    #             if not chunk:
+                    #                 break
+
+                    #             yield chunk       
+                
+            
+            # Note: yield allows us to generate one chunk at a time instead of loading the entire file into memory.
+
+            # For example:
+                # for chunk in read_chunks("nums2.txt", 2):    print(chunk)
+
+                # Output:
+                #     [2, 2]
+                #     [2, 3]
+                #     [4, 1]
+            
+
+            # Now let's combine chunk processing with your third solution:
+                
+                # # 1. Build a frequency Hash Map using nums1.
+                # my_dict = {}
+
+                # for i in nums1:
+                #     my_dict[i] = my_dict.get(i, 0) + 1
+
+                # my_lst = []
+
+                # # 2. Read nums2 from disk in chunks.
+                # with open(file_path, "r") as file:
+                #     while True:
+                #         chunk = []
+
+                #         for _ in range(2):  # Chunk size = 2
+                #             line = file.readline()
+
+                #             if not line:
+                #                 break
+
+                #             chunk.append(int(line.strip()))
+
+                #         if not chunk:
+                #             break
+
+                #         # 3. Process the current chunk.
+                #         for j in chunk:
+                #             if j in my_dict and my_dict[j] > 0:
+                #                 my_lst.append(j)
+                #                 my_dict[j] -= 1
+
+                # return my_lst
