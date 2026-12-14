@@ -1,0 +1,213 @@
+455. Assign Cookies
+--------------------
+
+1) I solved this problem with 2 solutions ----> but I tried more than 2 times in each solution
+   I also tried a 3rd solution (Brute Force) ---> but I couldn't do it ---> I got it from Claude
+
+2) Here are the Solutions:
+
+class Solution:
+    def findContentChildren(self, g: list[int], s: list[int]) -> int:
+        # First Solution ---> using: Sorting & Two Pointers (2 Arrays)
+        # I tried with this approach 3 times to get it done
+        
+        # First Trial ---> Failed in a test case
+        # Consider: If a cookie is too small for the current child, should we skip the child or the cookie?
+        # g.sort()
+        # s.sort()
+
+        # ptr_g = 0
+        # ptr_s = 0
+
+        # output = 0
+        # while ptr_g < len(g) and ptr_s < len(s):
+        #     if g[ptr_g] == s[ptr_s]:
+        #         output += 1
+        #         ptr_g += 1
+        #         ptr_s += 1
+            
+        #     elif g[ptr_g] < s[ptr_s]:
+        #         ptr_g += 1
+            
+        #     else:
+        #         ptr_s += 1
+        
+        # return output
+
+
+        # Second Trial ---> Wrong too
+
+        # g.sort()
+        # s.sort()
+
+        # ptr_g = 0
+        # ptr_s = 0
+
+        # output = 0
+        # while ptr_g < len(g) and ptr_s < len(s):
+        #     if g[ptr_g] == s[ptr_s]:
+        #         output += 1
+        #         ptr_g += 1
+        #         ptr_s += 1
+            
+        #     # Always skip the cookie not the child
+        #     else:
+        #         ptr_s += 1
+
+        # What is wrong with the solution ?!
+            # You're checking whether there is a cookie whose size is exactly equal to the child's greed factor.
+            # But the problem states that a child is content if:    s[j] >= g[i]
+            # In other words, a cookie can be larger than the child's greed factor and still satisfy them.
+
+        # Third Trial ---> Dooone
+        # Time Complexity: O(nlogn + mlogm) = O((n+m)log(n+m))
+        # The idea:
+            # Sort both arrays to use the smallest available cookie
+            # for the least greedy child.
+            # Use Two Pointers to track children and cookies.
+            # If the cookie satisfies the child, assign it and move both pointers.
+            # Otherwise, skip the cookie and try a larger one.
+
+        g.sort()
+        s.sort()
+
+        ptr_g = 0
+        ptr_s = 0
+
+        output = 0
+        while ptr_g < len(g) and ptr_s < len(s):
+            if s[ptr_s] >= g[ptr_g]:        # we adjusted just this condition
+                output += 1
+                ptr_g += 1
+                ptr_s += 1
+            
+            # Always skip the cookie not the child
+            else:
+                ptr_s += 1
+        
+        return output
+
+# ------------------------------------------------------------------------
+        # Second Solution ---> using Hash Map
+        
+        # First Trial
+        # Failed in a test case
+
+        # size_dict = {}
+        # for size in s:
+        #     if size in size_dict:
+        #         size_dict[size] += 1
+        #     else:
+        #         size_dict[size] = 1
+        
+        # output = 0
+        # for child in g:
+        #     for size in size_dict:
+        #         if size >= child and size_dict[size] > 0:
+        #             output += 1
+        #             size_dict[size] -= 1
+        #             break
+        
+        # return output
+
+        # Why fail in a test case ?
+        # Greedy strategy:
+        #     You're iterating through dictionary keys in insertion order, not necessarily in ascending order.
+
+        #     Consider:
+        #     g = [1, 2]s = [3, 1, 2]
+
+        #     For the first child, your code assigns cookie 3, even though cookie 1 would be sufficient.
+        #     This doesn't necessarily produce a wrong answer, but it can lead to poor cookie allocation. 
+
+
+        # # Second Trial
+        # # Time Complexity: O(nlogn + mlogm + n*m)
+
+        # g.sort()
+        # s.sort()
+        # size_dict = {}
+        # for size in s:
+        #     if size in size_dict:
+        #         size_dict[size] += 1
+        #     else:
+        #         size_dict[size] = 1
+        
+        # output = 0
+        # for child in g:
+        #     for size in size_dict:
+        #         if size >= child and size_dict[size] > 0:
+        #             output += 1
+        #             size_dict[size] -= 1
+        #             break
+        
+        # return output
+
+
+# ---------------------------------------------
+        
+        # Third Solution ---> Brute Force
+        # I couldn't solve it this way
+
+        # First Trial ---> Brute Force ---> For every child search for his cookie
+        # Wrong ---> Failed in this case:
+            # g = [10,9,8,7,10,9,8,7]  s = [10,9,8,7]
+            # my output = 8  but the true output should be 4
+
+        # output = 0
+        # for child in g:
+        #     for size in s:
+        #         if child == size:
+        #             output += 1
+        #             break
+        
+        # return output
+
+        # Second Trial ---> Failed too
+        # Failed in this case:
+                    # g = [1, 2, 3]  s = [3]
+                    # my output = 3  but the true output should be 1
+        # output = 0
+        # for child in g:
+        #     for size in s:
+        #         if child <= size:
+        #             output += 1
+        #             break
+        
+        # return output
+
+        # Third Trial ---> I think we should remove the size after we give it to a child
+        
+        # deleted_elements = set()
+        # output = 0
+        # for child in g:
+        #     for size in s:
+        #         if size >= child and size not in deleted_elements:
+        #             output += 1
+        #             deleted_elements.add(size)
+        #             break
+        
+        # return output
+
+        # The Problem of the previous solution:
+            # Problem: Using cookie size as a unique identifier 
+            # You're storing used cookies in a set ---> But a set stores unique values, not individual cookie instances.
+            # Look at this example:
+                # g = [1, 1]    ,s = [1, 1]
+        
+
+        # Here is the Brute Force Solution from Claude
+        # g.sort()
+        # s.sort()
+        # used = [False] * len(s)
+        # output = 0
+            
+        # for child in g:
+        #     for j in range(len(s)):
+        #         if not used[j] and s[j] >= child:
+        #             used[j] = True
+        #             output += 1
+        #             break
+            
+        # return output
+        
