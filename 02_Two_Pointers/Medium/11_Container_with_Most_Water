@@ -1,0 +1,59 @@
+11. Container With Most Water
+------------------------------
+
+1) I solved this problem with 2 Solutions:
+	1st Solution ---> Brute Force
+	2nd Solution ---> using: Two Pointers (I needed 2 hints from ChatGPT)
+
+2) Here are the Solutions:
+
+class Solution:
+    def maxArea(self, height: list[int]) -> int:
+        # # First Solution ---> Brute Force ---> Fail because of: Memory Limit Exceeded (MLE)
+        # areas = []
+        # for i in range(len(height)):
+        #     for j in range(len(height)):
+        #         if i == j:
+        #             continue
+        #         width = j - i
+        #         h = min(height[i], height[j])
+        #         area = h*width
+        #         areas.append(area)
+        
+        # return max(areas)
+
+# --------------------------------------------------------------------------------
+
+        # Second Solution ---> using Two Pointers (Opposite Directions)
+        # I got those 2 hints:
+            # Think about moving the pointer pointing to the shorter line, not the taller one. Why might that give you a chance to increase the area?
+
+            # The width always decreases when you move a pointer. Therefore, to potentially increase the area, you need to find a taller line that can increase the container's limiting height.
+        
+        # Time Complexity: O(n)
+        # Space Complexity: O(1)
+
+        left = 0
+        right = len(height) - 1
+        max_area = 0
+
+        while left < right:
+            width = right - left
+            h = min(height[right], height[left])
+            
+            if height[right] >= height[left]:
+                left += 1
+            else:
+                right -= 1
+            
+            if width*h > max_area:
+                max_area = width*h
+        
+        return max_area
+
+
+        # Idea:
+            # The area is limited by the shorter line and the distance between the two lines.
+            # To potentially find a larger area, move the pointer at the shorter line,
+            # hoping to find a taller line while minimizing the loss in width.
+            
