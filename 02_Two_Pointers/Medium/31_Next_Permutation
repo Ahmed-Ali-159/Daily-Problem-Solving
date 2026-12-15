@@ -1,0 +1,86 @@
+31. Next Permutation
+---------------------
+
+1) I struggled a lot with this problem ---> I needed many hints to be able to solve it
+   Actually I got a huge part of the idea of the Algorithm then I implemented it
+
+2) My implementation wasn't the best so there is another implementation which is better
+
+3) Here are the solutions:
+
+class Solution:
+    def nextPermutation(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        # First Solution ---> using Two Pointers
+
+        # Check if the given is sorted desc 
+            # If it is ---> then it is the last permutation and the next one should be the first (sorted asc)
+        sorted_desc = sorted(nums, reverse=True)
+        if nums == sorted_desc:
+            nums.sort()
+            return
+
+
+        wanted = 0      # The element we want to find (one which is smaller than the previous moving from right to left)
+        for i in range(len(nums) - 2, -1, -1):
+            if nums[i] < nums[i+1]:
+                wanted = i
+                break          # If we find it, then there is no need to continue looping
+        
+        swap = 0                # The index of the smallest biggest element on the right of 'wanted'
+        diff = -1000000         # I know it is not the best way to make sure we get the smallest biggest element (Haraka Balady Awi)
+        # we can handle the previous line in this way: diff = float('-inf') ---> This represents negative infinity, so any calculated difference will be greater than it.
+        # There is another way ---> Avoid diff entirely
+            # Since you're iterating from right to left, the first element you find that is greater than nums[wanted] is already the smallest possible greater element.
+                    # for j in range(len(nums) - 1, wanted, -1):
+                    # if nums[j] > nums[wanted]:
+                    #     swap = j
+                    #     break
+        
+        for j in range(len(nums) - 1, wanted, -1):
+            if nums[j] > nums[wanted]:
+                new_diff = nums[wanted] - nums[j]
+                if new_diff > diff:
+                    diff = new_diff
+                    swap = j
+                    
+        
+        temp = nums[wanted]
+        nums[wanted] = nums[swap]
+        nums[swap] = temp
+
+        # Sorting from the index after the wanted till the end
+        nums[wanted+1:] = sorted(nums[wanted+1:])
+
+# ----------------------------------------------------------------------------    
+
+        # # Better Solution ---> Naming Improvements and Code Structure
+        
+        # # 1. Find the pivot: the first element smaller than its next element
+        # pivot = len(nums) - 2
+
+        # while pivot >= 0 and nums[pivot] >= nums[pivot + 1]:
+        #     pivot -= 1
+
+        # # 2. If a pivot exists, find the smallest greater element on its right
+        # if pivot >= 0:
+        #     successor = len(nums) - 1
+
+        #     while nums[successor] <= nums[pivot]:
+        #         successor -= 1
+
+        #     # Swap pivot and successor
+        #     nums[pivot], nums[successor] = nums[successor], nums[pivot]
+
+        # # 3. Reverse the suffix to get ascending order
+        # nums[pivot + 1:] = reversed(nums[pivot + 1:])
+
+        # # What improved compared to the previous solution?
+        #     # 1. Removed sorted_desc and the initial sorting check.
+        #     # 2. Removed diff and the arbitrary -1000000 value.
+        #     # 3. No need to sort the suffix; simply reverse it.
+        #     # 4. Used meaningful variable names.
+        #     # 5. Handled the descending-array case naturally: when no pivot exists, pivot becomes -1, and the entire array gets reversed.
+ 
