@@ -1,0 +1,108 @@
+290. Word Pattern
+-------------------
+
+1) I solved this problem with 2 solutions ---> 1st using one Hash Map and 2nd using two Hash Maps
+
+2) Here are the Solutions:
+
+class Solution:
+    def wordPattern(self, pattern: str, s: str) -> bool:
+        
+        # # First Trial ---> Failed in a Test Case
+
+        # # Convert a string to a list
+        # # arr_s = " ".join(s)
+        # arr_s = s.split()
+
+        # # Handle Special case ---> if they are not in the same lenght ---> return False
+        # if len(arr_s) != len(pattern):
+        #     return False
+
+        # my_dict = {}
+        # for i in range(len(pattern)):
+        #     if pattern[i] in my_dict:
+        #         if my_dict[pattern[i]] != arr_s[i]:
+        #             return False
+        #     else:
+        #         my_dict[pattern[i]] = arr_s[i]
+        
+        # return True
+
+        # # This solution fails in this case: 
+        #     # pattern = "abba", s = "dog dog dog dog"
+        #         # Output: True but it should be False
+
+        # Why was the first trial wrong?
+            # first solution checked only one direction of the mapping:
+                # - Each character in pattern maps to exactly one word in s.
+                # - But it didn't check whether two different characters map to the same word.
+            # in the test case the code fails in:
+                    # the dict will look like: {'a': 'dog','b': 'dog'}
+            # The code checks:
+                # - Does 'a' already exist? No → map it to "dog".
+                # - Does 'b' already exist? No → map it to "dog".
+                # It never checks whether "dog" is already assigned to another character.
+            # bijection ---> requires checking both directions of the mapping.
+
+# -------------------------------------------------------------------------
+
+        # # Second Trial
+        # # Time Complexity: O(m*k)
+        # # Space Complexity: O(n + m)
+
+        # words = s.split()       # Space Complexity: O(n)
+        
+        # # Handle Special case ---> if they are not in the same lenght ---> return False
+        # if len(words) != len(pattern):
+        #     return False
+
+        # char_to_word = {}                   # Space Complexity: O(n)
+        # for i in range(len(pattern)):       # Time Complexity: O(m)
+
+        #     if pattern[i] in char_to_word:       # Time Complexity: O(1) because we search in a Hash Map
+        #         if char_to_word[pattern[i]] != words[i]:
+        #             return False
+        #     else:
+        #         if words[i] in mychar_to_word_dict.values():    # Time Complexity: O(k) ,k: number of unique characters in pattern
+        #             return False
+                
+        #         char_to_word[pattern[i]] = words[i]
+        
+        # return True
+
+# -------------------------------------------------------------------------
+
+        # Second Solution ---> Two Hash Maps
+        # I got no hint here but I knew from ChatGPT that there is a better solution using Two Hash Maps
+        # Time Complexity: O(n)
+        # Space Complexity: O(n + m)
+
+        words = s.split()
+        
+        # Handle Special case ---> if they are not in the same lenght ---> return False
+        if len(words) != len(pattern):
+            return False
+        
+        patt_dict = {}
+        words_dict = {}
+
+        for i in range(len(pattern)):
+            if pattern[i] in patt_dict:
+                if patt_dict[pattern[i]] != words[i]:
+                    return False
+            
+            if words[i] in words_dict:
+                if words_dict[words[i]] != pattern[i]:
+                    return False
+            
+            patt_dict[pattern[i]] = words[i]
+            words_dict[words[i]] = pattern[i]
+        
+        return True
+
+        # Idea:
+            # Use Two Hash Maps to ensure a bijection between characters and words:
+            # 1. pattern -> word
+            # 2. word -> pattern
+            # This ensures that each character maps to exactly one unique word,
+            # and each word maps to exactly one unique character.
