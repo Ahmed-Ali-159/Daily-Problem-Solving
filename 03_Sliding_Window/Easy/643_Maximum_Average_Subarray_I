@@ -1,24 +1,75 @@
+643. Maximum Average Subarray I
+--------------------------------
+
+1) I solved this problem with 2 solutions of the same idea (Sliding Window)
+   but the implementation of the idea is different 
+
+2) Here are the Solutions
+
 class Solution:
     def findMaxAverage(self, nums: list[int], k: int) -> float:
-        # First Solution ---> using Sliding Window  (fixed size = k)
+        # # First Solution ---> using Sliding Window  (fixed size = k) ---> A better structure in 3rd Trial
 
-        # Idea: all windows have the same length k, so the window with the
-        #       maximum average is the one with the maximum SUM. I compare
-        #       sums while sliding, and divide by k only once at the end.
+        # # Idea: all windows have the same length k, so the window with the
+        # #       maximum average is the one with the maximum SUM. I compare
+        # #       sums while sliding, and divide by k only once at the end.
 
-        # Time Complexity: O(n)
-        # Space Complexity: O(k) because of the slice below (O(1) if the first sum is done without slicing)
+        # # Time Complexity: O(n)
+        # # Space Complexity: O(k) because of the slice below (O(1) if the first sum is done without slicing)
 
-        left = 0                                # start index of the current window 
-        right = left + k - 1                    # end index of the current window (inclusive)
-        curr_sum = sum(nums[left:right + 1])    # sum of the first window
-        max_sum = curr_sum
-        while right < len(nums)-1:              # stop when the window reaches the last element
-            curr_sum -= nums[left]              # remove the element leaving the window
-            left += 1                           # slide the window one step to the right
-            right += 1                          
-            curr_sum += nums[right]             # add the element entering the window
-            if curr_sum > max_sum:              # is this window better than the best so far?
-                max_sum = curr_sum
+        # left = 0                                # start index of the current window 
+        # right = left + k - 1                    # end index of the current window (inclusive)
+        # curr_sum = sum(nums[left:right + 1])    # sum of the first window
+        # max_sum = curr_sum
+        # while right < len(nums)-1:              # stop when the window reaches the last element
+        #     curr_sum -= nums[left]              # remove the element leaving the window
+        #     left += 1                           # slide the window one step to the right
+        #     right += 1                          
+        #     curr_sum += nums[right]             # add the element entering the window
+        #     if curr_sum > max_sum:              # is this window better than the best so far?
+        #         max_sum = curr_sum
             
-        return max_sum*1.0/k                    # convert the best sum to the best average
+        # return max_sum*1.0/k                    # convert the best sum to the best average
+
+# --------------------------------------------------------------------
+
+        # Second Trial ----> This solution fails in some test cases
+        # What is the Problem?
+            # Mistake in how you initialize max_sum.
+            # You initialized max_sum = 0 ---> But what happens if all elements in nums are negative?!
+            # So we need to handle the initialization based on the elements in the array
+        
+        
+        # left = 0
+        # max_sum = 0
+        # window_sum = 0
+        # for right in range(len(nums)):
+        #     window_sum += nums[right]
+
+        #     if right - left + 1 == k:
+        #         if window_sum > max_sum:
+        #             max_sum = window_sum
+
+        #         window_sum -= nums[left]
+        #         left += 1
+        
+        # return max_sum*1.0/k
+
+# --------------------------------------------------------------------------
+
+        # Third Trial
+
+        left = 0
+        max_sum = sum(nums[:k])         # Here is the modification
+        window_sum = 0
+        for right in range(len(nums)):
+            window_sum += nums[right]
+
+            if right - left + 1 == k:
+                if window_sum > max_sum:
+                    max_sum = window_sum
+
+                window_sum -= nums[left]
+                left += 1
+        
+        return max_sum*1.0/k
