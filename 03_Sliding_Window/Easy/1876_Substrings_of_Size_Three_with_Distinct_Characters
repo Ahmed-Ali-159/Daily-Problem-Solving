@@ -1,0 +1,90 @@
+1876. Substrings of Size Three with Distinct Characters
+---------------------------------------------------------
+
+1) I solved this problem with 3 Solutions ----> I struggled with it too much and took more than a hint to solve it
+
+2) Here are the Solutions:
+
+class Solution:
+    def countGoodSubstrings(self, s: str) -> int:
+        # First Solution ---> using: Sliding Window
+        # Time Complexity: O(n*k)  k: lenght of the substring (3)
+
+        # good_substr = 0
+        # for i in range(len(s) - 2):
+        #     if len(set(s[i:i+3])) == 3:
+        #         good_substr += 1
+        
+        # return good_substr
+
+# ---------------------------------------------------------
+
+        # # Better Code Structure
+        # # Time Complexity: O(n*k)
+        # # Space Complexity: O(k) ---> why ?!
+        #                                 # - The substring creates a temporary string of size k.
+        #                                 # - The set stores up to k characters.
+
+        # left = 0
+        # count = 0
+        # k = 3
+
+        # for right in range(len(s)):     # O(n)
+
+        #     # Check if the window reaches size k
+        #     if right - left + 1 == k:
+
+        #         # Extract the current substring
+        #         substring = s[left:right + 1]       # O(k)
+
+        #         # Check if all characters are distinct
+        #         if len(set(substring)) == k:        # set(substring) ---> O(k)
+        #             count += 1
+
+        #         # Slide the window
+        #         left += 1
+
+        # return count
+
+        # Next challenge: 
+            # Modify the code to use a set that you maintain while sliding the window, rather than creating set(substring) every iteration? ---> We can create Frequency Dict
+
+# ---------------------------------------------------------------
+
+        # Third Solution ---> using: Sliding Window + Hash Map (Freq Dict)
+        # Time Complexity: O(n)
+        # Space Complexity: O(k)
+
+        left = 0
+        count = 0
+        k = 3
+        window_dict = {}
+
+        # Add the current character to the window
+        # If it already exists, increase its frequency
+        for right in range(len(s)):
+            if s[right] in window_dict:
+                window_dict[s[right]] += 1
+            else:
+                window_dict[s[right]] = 1
+            
+            # Check if the current window reaches size k
+            if right-left+1 == k:
+                
+                # If the dictionary contains k distinct characters, all characters in the window are distinct
+                if len(window_dict) == k:
+                    count += 1
+                
+                # Remove the leftmost character from the window
+                # Decrease its frequency instead of removing it directly,
+                # because the same character might appear more than once
+                window_dict[s[left]] -= 1
+                
+                # Remove the character from the dictionary only when its frequency becomes zero
+                if window_dict[s[left]] == 0:
+                    del window_dict[s[left]]
+                
+                # Move the left pointer to slide the window
+                left += 1
+
+        return count
