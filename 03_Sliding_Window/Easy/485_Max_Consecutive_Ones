@@ -1,0 +1,92 @@
+485. Max Consecutive Ones
+--------------------------
+
+1) I solved this problem with 2 Solutions
+	1st Solution ---> Linear Traversal without using Sliding Window
+	2nd Solution ---> using Sliding Window
+
+2) Here are the Solutions:
+
+class Solution:
+    def findMaxConsecutiveOnes(self, nums: list[int]) -> int:
+        # # First Solution ---> Linear Traversal (Counting Consecutive Ones)
+        # # Time Complexity: O(n)
+        # # Space Complexity: O(1)
+        
+        # max_count = 0       # Stores the maximum number of consecutive 1s found
+        # count = 0           # Tracks the current sequence of consecutive 1s
+        # for right in range(len(nums)):
+            
+        #     if nums[right] == 1:
+        #         # Increment the current count when we encounter a 1
+        #         count += 1
+        #     else:
+        #         # When we encounter a 0, the current sequence ends.
+        #         # Update the maximum count if the current sequence is longer.
+        #         if count > max_count:
+        #             max_count = count
+
+        #         # Reset the counter to start counting a new sequence
+        #         count = 0
+        
+        # # Handle the case where the array ends with consecutive 1s.
+        # # In this case, the else block won't execute for the last sequence.
+        # if count > max_count:
+        #     max_count = count
+
+        # return max_count
+
+# -------------------------------------------------------------------------
+
+        # # Second Solution ---> using: Sliding Window
+        # left = 0
+        # window_count = 0
+        # max_count = 0
+
+        # for right in range(len(nums)):
+        #     if nums[right] == 0:
+        #         # The current window ends before the 0.
+        #         # Calculate the length of the valid window (consecutive 1s).
+        #         window_count = right - left
+                
+        #         # Update the maximum number of consecutive 1s.
+        #         if window_count > max_count:
+        #             max_count = window_count
+                
+        #         # Move the left pointer after the 0 to start a new window.
+        #         left = right + 1
+                
+        #         # Reset the window counter.
+        #         window_count = 0
+            
+        #     # Calculate the current window size.
+        #     window_count = right - left + 1
+        
+        # # Handle the final window in case the array ends with consecutive 1s.
+        # if window_count > max_count:
+        #     max_count = window_count
+        
+        # return max_count
+
+# -------------------------------------------------------------------
+
+        # A better code Structure
+
+        left = 0
+        max_count = 0
+
+        for right in range(len(nums)):
+
+            if nums[right] == 0:
+                # We encountered 0, so the current window is no longer valid.
+                # Update the maximum consecutive ones found so far.
+                max_count = max(max_count, right - left)
+
+                # Move left to the position immediately after the 0.
+                # This starts a new window.
+                left = right + 1
+
+        # Check the final window because the array might end with 1s.
+        max_count = max(max_count, len(nums) - left)
+
+        return max_count
